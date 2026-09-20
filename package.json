@@ -18,6 +18,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "repository": {
+    "url": "https://github.com/assetsfirst/pasarguard-sdk"
+  },
   "scripts": {
     "build": "tsup",
     "rimraf": "rimraf",
