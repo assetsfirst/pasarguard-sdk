@@ -3,7 +3,7 @@
   "info": {
     "title": "PasarGuardAPI",
     "description": "Unified GUI Censorship Resistant Solution",
-    "version": "5.2.1"
+    "version": "5.4.1"
   },
   "paths": {
     "/": {
@@ -14690,6 +14690,16 @@
             }
           },
           {
+            "name": "no_group",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "No Group"
+            }
+          },
+          {
             "name": "search",
             "in": "query",
             "required": false,
@@ -20945,21 +20955,10 @@
             ],
             "title": "Status"
           },
-          "ech_config_list": {
+          "ech": {
             "anyOf": [
               {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ech Config List"
-          },
-          "ech_query_strategy": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ECHQueryStrategy"
+                "$ref": "#/components/schemas/ECHSettings"
               },
               {
                 "type": "null"
@@ -21021,6 +21020,17 @@
                 "type": "null"
               }
             ]
+          },
+          "cipher_suites": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cipher Suites"
           }
         },
         "type": "object",
@@ -21232,6 +21242,11 @@
             "type": "array",
             "uniqueItems": true,
             "title": "Has Group Ids"
+          },
+          "has_no_group": {
+            "type": "boolean",
+            "title": "Has No Group",
+            "default": false
           },
           "admins": {
             "items": {
@@ -21929,6 +21944,36 @@
         "type": "object",
         "title": "ClashMuxSettings"
       },
+      "ClientECHSettings": {
+        "properties": {
+          "config": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config"
+          },
+          "query_server_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query Server Name"
+          }
+        },
+        "type": "object",
+        "title": "ClientECHSettings",
+        "description": "ECH settings shared by Mihomo and sing-box clients."
+      },
       "ClientTemplateCreate": {
         "properties": {
           "name": {
@@ -22563,21 +22608,10 @@
             ],
             "title": "Status"
           },
-          "ech_config_list": {
+          "ech": {
             "anyOf": [
               {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ech Config List"
-          },
-          "ech_query_strategy": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ECHQueryStrategy"
+                "$ref": "#/components/schemas/ECHSettings"
               },
               {
                 "type": "null"
@@ -22639,6 +22673,17 @@
                 "type": "null"
               }
             ]
+          },
+          "cipher_suites": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cipher Suites"
           }
         },
         "type": "object",
@@ -22740,6 +22785,43 @@
           "full"
         ],
         "title": "ECHQueryStrategy"
+      },
+      "ECHSettings": {
+        "properties": {
+          "xray": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/XrayECHSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mihomo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClientECHSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sing_box": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClientECHSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ECHSettings",
+        "description": "Per-client ECH settings stored together on a host."
       },
       "ExtraSettings": {
         "properties": {
@@ -22925,6 +23007,83 @@
         "type": "object",
         "title": "FinalMaskMkcpLegacySettings"
       },
+      "FinalMaskNoiseItem": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^$|^(:?array|str|base64|hex)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "packet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packet"
+          },
+          "delay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay"
+          },
+          "rand": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rand"
+          },
+          "randRange": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,16}(-\\d{1,16})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Randrange"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "FinalMaskNoiseItem",
+        "description": "Packet camouflage item used by FinalMask. Unlike Freedom noise, this has no apply_to."
+      },
       "FinalMaskNoiseSettings": {
         "properties": {
           "reset": {
@@ -22945,7 +23104,7 @@
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/XrayNoiseSettings"
+                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
                 },
                 "type": "array"
               },
@@ -23313,7 +23472,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/XrayNoiseSettings"
+                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
                   },
                   "type": "array"
                 },
@@ -23330,7 +23489,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/XrayNoiseSettings"
+                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
                   },
                   "type": "array"
                 },
@@ -23347,7 +23506,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/XrayNoiseSettings"
+                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
                   },
                   "type": "array"
                 },
@@ -23414,7 +23573,7 @@
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/XrayNoiseSettings"
+                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
                 },
                 "type": "array"
               },
@@ -23428,7 +23587,7 @@
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/XrayNoiseSettings"
+                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
                 },
                 "type": "array"
               },
@@ -24680,7 +24839,7 @@
           },
           "usage_coefficient": {
             "type": "number",
-            "exclusiveMinimum": 0.0,
+            "minimum": 0.0,
             "title": "Usage Coefficient",
             "default": 1.0
           },
@@ -24719,7 +24878,6 @@
           },
           "default_timeout": {
             "type": "integer",
-            "maximum": 60.0,
             "minimum": 3.0,
             "title": "Default Timeout",
             "default": 10
@@ -24823,7 +24981,8 @@
           "usage_coefficient": {
             "anyOf": [
               {
-                "type": "number"
+                "type": "number",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -24921,7 +25080,6 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 60.0,
                 "minimum": 3.0
               },
               {
@@ -25151,7 +25309,7 @@
           },
           "usage_coefficient": {
             "type": "number",
-            "exclusiveMinimum": 0.0,
+            "minimum": 0.0,
             "title": "Usage Coefficient",
             "default": 1.0
           },
@@ -25204,7 +25362,6 @@
           },
           "default_timeout": {
             "type": "integer",
-            "maximum": 60.0,
             "minimum": 3.0,
             "title": "Default Timeout",
             "default": 10
@@ -30573,6 +30730,34 @@
         ],
         "title": "XUDP"
       },
+      "XrayECHSettings": {
+        "properties": {
+          "config_list": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config List"
+          },
+          "query_strategy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ECHQueryStrategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "XrayECHSettings",
+        "description": "Xray-specific ECH settings."
+      },
       "XrayFragmentSettings": {
         "properties": {
           "packets": {
@@ -30689,7 +30874,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "pattern": "^$|^(:?rand|array|str|base64|hex)$",
+            "pattern": "^$|^(:?rand|str|base64|hex)$",
             "title": "Type"
           },
           "packet": {
@@ -30742,18 +30927,6 @@
               }
             ],
             "title": "Rand"
-          },
-          "randRange": {
-            "anyOf": [
-              {
-                "type": "string",
-                "pattern": "^\\d{1,16}(-\\d{1,16})?$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Randrange"
           }
         },
         "additionalProperties": true,

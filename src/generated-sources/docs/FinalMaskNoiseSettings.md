@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **reset** | [**Reset**](Reset.md) |  | [optional] [default to undefined]
-**noise** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
+**noise** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
 
 ## Example
 

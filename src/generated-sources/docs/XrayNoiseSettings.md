@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **delay** | [**Delay**](Delay.md) |  | [optional] [default to undefined]
 **apply_to** | **string** |  | [optional] [default to 'ip']
 **rand** | [**Rand**](Rand.md) |  | [optional] [default to undefined]
-**randRange** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -23,7 +22,6 @@ const instance: XrayNoiseSettings = {
     delay,
     apply_to,
     rand,
-    randRange,
 };
 ```
 

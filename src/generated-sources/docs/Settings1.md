@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
-**server** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
+**client** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
+**server** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
 **password** | **string** |  | [optional] [default to undefined]
 **ascii** | **string** |  | [optional] [default to undefined]
 **customTable** | **string** |  | [optional] [default to undefined]
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **listenIp** | **string** |  | [optional] [default to undefined]
 **id** | **number** |  | [optional] [default to undefined]
 **reset** | [**Reset**](Reset.md) |  | [optional] [default to undefined]
-**noise** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
+**noise** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
 **packetSize** | [****](.md) |  | [optional] [default to undefined]
 **url** | **string** |  | [optional] [default to undefined]
 **stunServers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]

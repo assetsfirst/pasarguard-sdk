@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
-**server** | [**Array&lt;XrayNoiseSettings&gt;**](XrayNoiseSettings.md) |  | [optional] [default to undefined]
+**client** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
+**server** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
 
 ## Example
 

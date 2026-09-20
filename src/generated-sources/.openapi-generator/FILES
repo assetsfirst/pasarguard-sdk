@@ -1,6 +1,5 @@
 .gitignore
 .npmignore
-.openapi-generator-ignore
 api.ts
 apis/admin-api.ts
 apis/admin-roles-api.ts
@@ -80,6 +79,7 @@ docs/BulkUsersSelection.md
 docs/BulkUsersSetOwner.md
 docs/CRUDPermissions.md
 docs/ClashMuxSettings.md
+docs/ClientECHSettings.md
 docs/ClientTemplateApi.md
 docs/ClientTemplateCreate.md
 docs/ClientTemplateModify.md
@@ -107,6 +107,7 @@ docs/Delay.md
 docs/Delete.md
 docs/DownloadLink.md
 docs/ECHQueryStrategy.md
+docs/ECHSettings.md
 docs/Expire.md
 docs/ExtraSettings.md
 docs/FinalMask.md
@@ -114,6 +115,7 @@ docs/FinalMaskDomainSettings.md
 docs/FinalMaskFragmentSettings.md
 docs/FinalMaskFragmentSettingsLengthsInner.md
 docs/FinalMaskMkcpLegacySettings.md
+docs/FinalMaskNoiseItem.md
 docs/FinalMaskNoiseSettings.md
 docs/FinalMaskPasswordSettings.md
 docs/FinalMaskQuicCongestion.md
@@ -314,6 +316,7 @@ docs/XHttpModes.md
 docs/XHttpSettings.md
 docs/XMuxSettings.md
 docs/XUDP.md
+docs/XrayECHSettings.md
 docs/XrayFragmentSettings.md
 docs/XrayMuxSettingsInput.md
 docs/XrayMuxSettingsOutput.md
@@ -375,6 +378,7 @@ models/bulk-users-proxy.ts
 models/bulk-users-selection.ts
 models/bulk-users-set-owner.ts
 models/clash-mux-settings.ts
+models/client-echsettings.ts
 models/client-template-create.ts
 models/client-template-modify.ts
 models/client-template-response-list.ts
@@ -400,12 +404,14 @@ models/delay.ts
 models/delete.ts
 models/download-link.ts
 models/echquery-strategy.ts
+models/echsettings.ts
 models/expire.ts
 models/extra-settings.ts
 models/final-mask-domain-settings.ts
 models/final-mask-fragment-settings-lengths-inner.ts
 models/final-mask-fragment-settings.ts
 models/final-mask-mkcp-legacy-settings.ts
+models/final-mask-noise-item.ts
 models/final-mask-noise-settings.ts
 models/final-mask-password-settings.ts
 models/final-mask-quic-congestion.ts
@@ -597,6 +603,7 @@ models/workers-health.ts
 models/xhttp-modes.ts
 models/xhttp-settings.ts
 models/xmux-settings.ts
+models/xray-echsettings.ts
 models/xray-fragment-settings.ts
 models/xray-mux-settings-input.ts
 models/xray-mux-settings-output.ts

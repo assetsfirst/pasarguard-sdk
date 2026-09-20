@@ -1715,6 +1715,7 @@ let usernames: Array<string>; // (optional) (default to undefined)
 let admin: Array<string>; // (optional) (default to undefined)
 let adminIds: Array<number>; // (optional) (default to undefined)
 let group: Array<number>; // (optional) (default to undefined)
+let noGroup: boolean; // (optional) (default to false)
 let search: string; // (optional) (default to undefined)
 let status: Status1; // (optional) (default to undefined)
 let sort: string; // (optional) (default to undefined)
@@ -1740,6 +1741,7 @@ const { status, data } = await apiInstance.getUsers(
     admin,
     adminIds,
     group,
+    noGroup,
     search,
     status,
     sort,
@@ -1770,6 +1772,7 @@ const { status, data } = await apiInstance.getUsers(
 | **admin** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **adminIds** | **Array&lt;number&gt;** |  | (optional) defaults to undefined|
 | **group** | **Array&lt;number&gt;** |  | (optional) defaults to undefined|
+| **noGroup** | [**boolean**] |  | (optional) defaults to false|
 | **search** | [**string**] |  | (optional) defaults to undefined|
 | **status** | **Status1** |  | (optional) defaults to undefined|
 | **sort** | [**string**] |  | (optional) defaults to undefined|
