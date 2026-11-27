@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **kcp_settings** | [**KCPSettings**](KCPSettings.md) |  | [optional] [default to undefined]
 **tcp_settings** | [**TcpSettings**](TcpSettings.md) |  | [optional] [default to undefined]
 **websocket_settings** | [**WebSocketSettings**](WebSocketSettings.md) |  | [optional] [default to undefined]
+**masque_settings** | [**MasqueHostSettings**](MasqueHostSettings.md) |  | [optional] [default to undefined]
+**xdrive_settings** | [**XDriveHostSettings**](XDriveHostSettings.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -22,6 +24,8 @@ const instance: TransportSettings = {
     kcp_settings,
     tcp_settings,
     websocket_settings,
+    masque_settings,
+    xdrive_settings,
 };
 ```
 

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **permissions** | [**RolePermissions**](RolePermissions.md) |  | [optional] [default to undefined]
 **inherit_permissions** | **boolean** |  | [optional] [default to true]
 **expire_date** | **string** |  | [optional] [default to undefined]
+**max_requests** | **number** |  | [optional] [default to undefined]
+**delete_on_limit** | **boolean** |  | [optional] [default to false]
 **id** | **number** |  | [default to undefined]
 **admin_id** | **number** |  | [default to undefined]
 **created_at** | **string** |  | [default to undefined]
@@ -17,6 +19,7 @@ Name | Type | Description | Notes
 **revoked_at** | **string** |  | [optional] [default to undefined]
 **status** | [**APIKeyStatus**](APIKeyStatus.md) |  | [optional] [default to undefined]
 **is_expired** | **boolean** |  | [optional] [default to false]
+**request_count** | **number** |  | [optional] [default to 0]
 
 ## Example
 
@@ -29,6 +32,8 @@ const instance: APIKeyResponse = {
     permissions,
     inherit_permissions,
     expire_date,
+    max_requests,
+    delete_on_limit,
     id,
     admin_id,
     created_at,
@@ -36,6 +41,7 @@ const instance: APIKeyResponse = {
     revoked_at,
     status,
     is_expired,
+    request_count,
 };
 ```
 

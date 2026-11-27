@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **verify_peer_cert_by_name** | **Set&lt;string&gt;** |  | [optional] [default to undefined]
 **wireguard_overrides** | [**WireGuardHostOverrides**](WireGuardHostOverrides.md) |  | [optional] [default to undefined]
 **subscription_templates** | [**SubscriptionTemplates**](SubscriptionTemplates.md) |  | [optional] [default to undefined]
-**final_mask_settings** | [**FinalMask**](FinalMask.md) |  | [optional] [default to undefined]
+**final_mask_settings** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
 **cipher_suites** | **string** |  | [optional] [default to undefined]
 
 ## Example

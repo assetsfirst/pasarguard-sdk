@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **update** | [**Update**](Update.md) |  | [optional] [default to undefined]
 **_delete** | [**Delete**](Delete.md) |  | [optional] [default to undefined]
 **reset_usage** | [**ResetUsage**](ResetUsage.md) |  | [optional] [default to undefined]
+**passkeys** | [**Passkeys**](Passkeys.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: AdminsPermissions = {
     update,
     _delete,
     reset_usage,
+    passkeys,
 };
 ```
 

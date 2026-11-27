@@ -3,7 +3,7 @@
   "info": {
     "title": "PasarGuardAPI",
     "description": "Unified GUI Censorship Resistant Solution",
-    "version": "5.4.1"
+    "version": "5.6.0"
   },
   "paths": {
     "/": {
@@ -6567,6 +6567,74 @@
         ]
       }
     },
+    "/api/cores/order": {
+      "put": {
+        "tags": [
+          "Core"
+        ],
+        "summary": "Reorder Core Configs",
+        "description": "Persist the display order of core configurations.",
+        "operationId": "reorder_core_configs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized Error",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Authentication type",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
     "/api/core/{core_id}": {
       "get": {
         "tags": [
@@ -8190,6 +8258,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conflict"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -8542,6 +8620,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conflict"
                 }
               }
             }
@@ -8906,6 +8994,138 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NodeUsageStatsList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Error",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Authentication type",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/node/usage/outbounds": {
+      "get": {
+        "tags": [
+          "Node"
+        ],
+        "summary": "Get Outbound Usage",
+        "description": "Retrieve usage per outbound tag, over all nodes or one, within a date range.",
+        "operationId": "get_outbound_usage",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Period",
+              "default": "hour"
+            }
+          },
+          {
+            "name": "node_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "2024-01-01T00:00:00+03:30"
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "2024-01-31T23:59:59+03:30"
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeOutboundUsageStatsList"
                 }
               }
             }
@@ -9519,6 +9739,74 @@
             }
           }
         }
+      }
+    },
+    "/api/nodes/order": {
+      "put": {
+        "tags": [
+          "Node"
+        ],
+        "summary": "Reorder Nodes",
+        "description": "Persist the display order of nodes.",
+        "operationId": "reorder_nodes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized Error",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Authentication type",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
       }
     },
     "/api/node": {
@@ -15789,6 +16077,32 @@
               ],
               "title": "Admin"
             }
+          },
+          {
+            "name": "core_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Core Id"
+            }
+          },
+          {
+            "name": "group_by_admin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Group By Admin"
+            }
           }
         ],
         "responses": {
@@ -15998,7 +16312,7 @@
           "User"
         ],
         "summary": "Get Expired Users",
-        "description": "Get cleanup-target users in the specified scope.\n\n- **target**: `expired` | `limited` | `on_hold` | `disabled`\n- **expired_after** / **expired_before** UTC datetime (optional)\n- For `expired`: filters by expiration date.\n- For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).",
+        "description": "Get cleanup-target users in the specified scope.\n\n- **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive`\n- **expired_after** / **expired_before** UTC datetime (optional)\n- For `expired`: filters by expiration date.\n- For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).\n- For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required.",
         "operationId": "get_expired_users",
         "security": [
           {
@@ -16031,7 +16345,8 @@
                 "expired",
                 "limited",
                 "on_hold",
-                "disabled"
+                "disabled",
+                "inactive"
               ],
               "type": "string",
               "default": "expired",
@@ -16139,7 +16454,7 @@
           "User"
         ],
         "summary": "Delete Expired Users",
-        "description": "Delete cleanup-target users in the specified scope.\n\n- **target**: `expired` | `limited` | `on_hold` | `disabled`\n- **expired_after** / **expired_before** UTC datetime (optional)\n- For `expired`: filters by expiration date.\n- For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).\n- **dry_run**: if true, returns users that would be deleted without deleting them.",
+        "description": "Delete cleanup-target users in the specified scope.\n\n- **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive`\n- **expired_after** / **expired_before** UTC datetime (optional)\n- For `expired`: filters by expiration date.\n- For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).\n- For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required.\n- **dry_run**: if true, returns users that would be deleted without deleting them.",
         "operationId": "delete_expired_users",
         "security": [
           {
@@ -16172,7 +16487,8 @@
                 "expired",
                 "limited",
                 "on_hold",
-                "disabled"
+                "disabled",
+                "inactive"
               ],
               "type": "string",
               "default": "expired",
@@ -18957,6 +19273,434 @@
           }
         }
       }
+    },
+    "/api/admin/passkey": {
+      "get": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "List Passkeys",
+        "operationId": "list_passkeys",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyInfo"
+                  },
+                  "type": "array",
+                  "title": "Response List Passkeys"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/passkey/admins/{admin_id}": {
+      "get": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "List Admin Passkeys",
+        "operationId": "list_admin_passkeys",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "admin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Admin Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PasskeyInfo"
+                  },
+                  "title": "Response List Admin Passkeys"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/admins/{admin_id}/{passkey_id}": {
+      "delete": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Delete Admin Passkey",
+        "operationId": "delete_admin_passkey",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "admin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Admin Id"
+            }
+          },
+          {
+            "name": "passkey_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Passkey Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/{passkey_id}": {
+      "delete": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Delete Passkey",
+        "operationId": "delete_passkey",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "passkey_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Passkey Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/login/options": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Passkey Login Options",
+        "operationId": "passkey_login_options",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasskeyOptionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/login/verify": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Passkey Login Verify",
+        "operationId": "passkey_login_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasskeyAuthenticationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/register/options": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Passkey Register Options",
+        "operationId": "passkey_register_options",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/passkey/register/verify": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Passkey Register Verify",
+        "operationId": "passkey_register_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasskeyRegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin/passkey/admins/{admin_id}/register/options": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Admin Passkey Register Options",
+        "operationId": "admin_passkey_register_options",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "admin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Admin Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/passkey/admins/{admin_id}/register/verify": {
+      "post": {
+        "tags": [
+          "Passkeys"
+        ],
+        "summary": "Admin Passkey Register Verify",
+        "operationId": "admin_passkey_register_verify",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "admin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Admin Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasskeyRegistrationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -19000,6 +19744,23 @@
               }
             ],
             "title": "Expire Date"
+          },
+          "max_requests": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Requests"
+          },
+          "delete_on_limit": {
+            "type": "boolean",
+            "title": "Delete On Limit",
+            "default": false
           },
           "admin_id": {
             "anyOf": [
@@ -19060,6 +19821,23 @@
             ],
             "title": "Expire Date"
           },
+          "max_requests": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Requests"
+          },
+          "delete_on_limit": {
+            "type": "boolean",
+            "title": "Delete On Limit",
+            "default": false
+          },
           "id": {
             "type": "integer",
             "title": "Id"
@@ -19097,6 +19875,11 @@
             "type": "boolean",
             "title": "Is Expired",
             "default": false
+          },
+          "request_count": {
+            "type": "integer",
+            "title": "Request Count",
+            "default": 0
           },
           "api_key": {
             "type": "string",
@@ -19154,6 +19937,23 @@
             ],
             "title": "Expire Date"
           },
+          "max_requests": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Requests"
+          },
+          "delete_on_limit": {
+            "type": "boolean",
+            "title": "Delete On Limit",
+            "default": false
+          },
           "id": {
             "type": "integer",
             "title": "Id"
@@ -19191,6 +19991,11 @@
             "type": "boolean",
             "title": "Is Expired",
             "default": false
+          },
+          "request_count": {
+            "type": "integer",
+            "title": "Request Count",
+            "default": 0
           }
         },
         "type": "object",
@@ -19282,6 +20087,23 @@
               }
             ],
             "title": "Expire Date"
+          },
+          "max_requests": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Requests"
+          },
+          "delete_on_limit": {
+            "type": "boolean",
+            "title": "Delete On Limit",
+            "default": false
           },
           "status": {
             "anyOf": [
@@ -20611,6 +21433,30 @@
               }
             ],
             "title": "Reset Usage"
+          },
+          "passkeys": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PermissionScope"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passkeys"
           }
         },
         "additionalProperties": false,
@@ -21014,7 +21860,8 @@
           "final_mask_settings": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/FinalMask"
+                "additionalProperties": true,
+                "type": "object"
               },
               {
                 "type": "null"
@@ -21325,6 +22172,9 @@
           }
         },
         "type": "object",
+        "required": [
+          "ids"
+        ],
         "title": "BulkHostSelection",
         "description": "Model for bulk host selection by IDs"
       },
@@ -21944,6 +22794,96 @@
         "type": "object",
         "title": "ClashMuxSettings"
       },
+      "CleanupSettings": {
+        "properties": {
+          "expired_users_retention_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expired Users Retention Days"
+          },
+          "include_limited_users": {
+            "type": "boolean",
+            "title": "Include Limited Users",
+            "default": false
+          },
+          "usage_history_retention_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage History Retention Days"
+          },
+          "node_stats_retention_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Stats Retention Days"
+          },
+          "usage_rollup_hourly_after_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Rollup Hourly After Days"
+          },
+          "usage_rollup_half_day_after_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Rollup Half Day After Days"
+          },
+          "usage_rollup_daily_after_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 36500.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Rollup Daily After Days"
+          }
+        },
+        "type": "object",
+        "title": "CleanupSettings",
+        "description": "Automatic retention periods. ``None`` keeps the corresponding data indefinitely."
+      },
       "ClientECHSettings": {
         "properties": {
           "config": {
@@ -22287,6 +23227,11 @@
           "id": {
             "type": "integer",
             "title": "Id"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order",
+            "default": 0
           },
           "created_at": {
             "type": "string",
@@ -23007,13 +23952,13 @@
         "type": "object",
         "title": "FinalMaskMkcpLegacySettings"
       },
-      "FinalMaskNoiseItem": {
+      "FinalMaskNoiseMaskItem": {
         "properties": {
           "type": {
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^$|^(:?array|str|base64|hex)$"
+                "pattern": "^$|^(:?array|str|base64|hex|exp)$"
               },
               {
                 "type": "null"
@@ -23081,8 +24026,8 @@
         },
         "additionalProperties": true,
         "type": "object",
-        "title": "FinalMaskNoiseItem",
-        "description": "Packet camouflage item used by FinalMask. Unlike Freedom noise, this has no apply_to."
+        "title": "FinalMaskNoiseMaskItem",
+        "description": "Packet item of the UDP noise mask. Unlike header-custom items, it also accepts exp, a packet template."
       },
       "FinalMaskNoiseSettings": {
         "properties": {
@@ -23104,7 +24049,7 @@
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                  "$ref": "#/components/schemas/FinalMaskNoiseMaskItem"
                 },
                 "type": "array"
               },
@@ -23465,6 +24410,81 @@
         "type": "object",
         "title": "FinalMaskSudokuSettings"
       },
+      "FinalMaskTcpHeaderCustomItem": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^$|^(?:array|str|base64|hex)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "packet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packet"
+          },
+          "rand": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rand"
+          },
+          "randRange": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,16}(-\\d{1,16})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Randrange"
+          },
+          "delay": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "FinalMaskTcpHeaderCustomItem"
+      },
       "FinalMaskTcpHeaderCustomSettings": {
         "properties": {
           "clients": {
@@ -23472,7 +24492,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                    "$ref": "#/components/schemas/FinalMaskTcpHeaderCustomItem"
                   },
                   "type": "array"
                 },
@@ -23489,7 +24509,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                    "$ref": "#/components/schemas/FinalMaskTcpHeaderCustomItem"
                   },
                   "type": "array"
                 },
@@ -23506,7 +24526,7 @@
               {
                 "items": {
                   "items": {
-                    "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                    "$ref": "#/components/schemas/FinalMaskTcpHeaderCustomItem"
                   },
                   "type": "array"
                 },
@@ -23567,13 +24587,74 @@
         ],
         "title": "FinalMaskTcpType"
       },
+      "FinalMaskUdpHeaderCustomItem": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^$|^(?:array|str|base64|hex)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "packet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packet"
+          },
+          "rand": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rand"
+          },
+          "randRange": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,16}(-\\d{1,16})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Randrange"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "FinalMaskUdpHeaderCustomItem"
+      },
       "FinalMaskUdpHeaderCustomSettings": {
         "properties": {
           "client": {
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                  "$ref": "#/components/schemas/FinalMaskUdpHeaderCustomItem"
                 },
                 "type": "array"
               },
@@ -23587,7 +24668,7 @@
             "anyOf": [
               {
                 "items": {
-                  "$ref": "#/components/schemas/FinalMaskNoiseItem"
+                  "$ref": "#/components/schemas/FinalMaskUdpHeaderCustomItem"
                 },
                 "type": "array"
               },
@@ -23634,6 +24715,59 @@
         "type": "object",
         "title": "FinalMaskUdpHop"
       },
+      "FinalMaskUdpHopSettings": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "pattern": "^(?i:intervalLocal|intervalRemote|perConnRemote)(,(?i:intervalLocal|intervalRemote|perConnRemote))*$",
+            "title": "Mode"
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{1,16}(-[0-9]{1,16})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval"
+          },
+          "remoteIPs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remoteips"
+          },
+          "remotePorts": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{1,5}(-[0-9]{1,5})?(,[0-9]{1,5}(-[0-9]{1,5})?)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remoteports"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "FinalMaskUdpHopSettings"
+      },
       "FinalMaskUdpLayer": {
         "properties": {
           "type": {
@@ -23669,6 +24803,9 @@
                 "$ref": "#/components/schemas/FinalMaskRealmSettings"
               },
               {
+                "$ref": "#/components/schemas/FinalMaskUdpHopSettings"
+              },
+              {
                 "$ref": "#/components/schemas/FinalMaskMkcpLegacySettings"
               },
               {
@@ -23697,6 +24834,7 @@
           "xdns",
           "xicmp",
           "realm",
+          "udphop",
           "header-dns",
           "header-dtls",
           "header-srtp",
@@ -23708,13 +24846,124 @@
         ],
         "title": "FinalMaskUdpType"
       },
+      "FinalMaskXdnsDomain": {
+        "properties": {
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Names"
+          },
+          "lenLimit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lenlimit"
+          },
+          "labelLimit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labellimit"
+          },
+          "types": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Types"
+          },
+          "edns0": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edns0"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "FinalMaskXdnsDomain"
+      },
+      "FinalMaskXdnsResolver": {
+        "properties": {
+          "addrs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Addrs"
+          },
+          "worker": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker"
+          },
+          "tlsConfig": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tlsconfig"
+          },
+          "quicConfig": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quicconfig"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "FinalMaskXdnsResolver"
+      },
       "FinalMaskXdnsSettings": {
         "properties": {
           "domains": {
             "anyOf": [
               {
                 "items": {
-                  "type": "string"
+                  "$ref": "#/components/schemas/FinalMaskXdnsDomain"
                 },
                 "type": "array"
               },
@@ -23728,7 +24977,7 @@
             "anyOf": [
               {
                 "items": {
-                  "type": "string"
+                  "$ref": "#/components/schemas/FinalMaskXdnsResolver"
                 },
                 "type": "array"
               },
@@ -23738,16 +24987,18 @@
             ],
             "title": "Resolvers"
           },
-          "domain": {
+          "extraPoll": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "integer",
+                "maximum": 3.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Domain"
+            "title": "Extrapoll"
           }
         },
         "additionalProperties": true,
@@ -23780,28 +25031,6 @@
               }
             ],
             "title": "Ips"
-          },
-          "listenIp": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Listenip"
-          },
-          "id": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Id"
           }
         },
         "additionalProperties": true,
@@ -23986,6 +25215,10 @@
             "$ref": "#/components/schemas/ShadowsocksMethods",
             "default": "chacha20-ietf-poly1305"
           },
+          "on_hold_timeout_action": {
+            "$ref": "#/components/schemas/OnHoldTimeoutAction",
+            "default": "activate"
+          },
           "custom_variables": {
             "anyOf": [
               {
@@ -23999,6 +25232,17 @@
               }
             ],
             "title": "Custom Variables"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/UsageSettings"
+          },
+          "node_health": {
+            "$ref": "#/components/schemas/NodeHealthSettings"
+          },
+          "stop_nodes_on_shutdown": {
+            "type": "boolean",
+            "title": "Stop Nodes On Shutdown",
+            "default": true
           }
         },
         "type": "object",
@@ -24351,6 +25595,15 @@
         "type": "object",
         "title": "HWIDSettings"
       },
+      "HeaderPlacement": {
+        "type": "string",
+        "enum": [
+          "header",
+          "body_start",
+          "body_end"
+        ],
+        "title": "HeaderPlacement"
+      },
       "HostNotificationEnable": {
         "properties": {
           "create": {
@@ -24542,6 +25795,28 @@
               }
             ],
             "title": "Network"
+          },
+          "security": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security"
+          },
+          "fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fingerprint"
           }
         },
         "type": "object",
@@ -24643,6 +25918,47 @@
           "zh"
         ],
         "title": "Language"
+      },
+      "MasqueHostSettings": {
+        "properties": {
+          "remote_dns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Dns"
+          },
+          "xmux": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/XMuxSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "MasqueHostSettings"
+      },
+      "MasqueSettings": {
+        "properties": {
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "title": "MasqueSettings"
       },
       "ModifyUserByTemplate": {
         "properties": {
@@ -24938,6 +26254,36 @@
         "type": "object",
         "title": "NodeGeoFilesUpdate"
       },
+      "NodeHealthSettings": {
+        "properties": {
+          "fail_threshold": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Fail Threshold",
+            "default": 3
+          },
+          "recover_threshold": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Recover Threshold",
+            "default": 2
+          },
+          "probe_timeout": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Probe Timeout",
+            "default": 5
+          },
+          "max_backoff": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Backoff",
+            "default": 60
+          }
+        },
+        "type": "object",
+        "title": "NodeHealthSettings"
+      },
       "NodeModify": {
         "properties": {
           "name": {
@@ -25228,6 +26574,48 @@
         ],
         "title": "NodeOutboundLatency"
       },
+      "NodeOutboundUsageStatsList": {
+        "properties": {
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Period"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "stats": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/NodeUsageStat"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Stats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "stats"
+        ],
+        "title": "NodeOutboundUsageStatsList",
+        "description": "Usage per outbound tag; the key is the tag."
+      },
       "NodeOutboundsLatencyResponse": {
         "properties": {
           "latencies": {
@@ -25389,6 +26777,11 @@
             "type": "integer",
             "title": "Id"
           },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order",
+            "default": 0
+          },
           "xray_version": {
             "anyOf": [
               {
@@ -25511,6 +26904,17 @@
           },
           "status": {
             "$ref": "#/components/schemas/NodeStatus"
+          },
+          "core_config_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Core Config Id"
           }
         },
         "type": "object",
@@ -26166,6 +27570,15 @@
         ],
         "title": "NotificationSettings"
       },
+      "OnHoldTimeoutAction": {
+        "type": "string",
+        "enum": [
+          "activate",
+          "disable",
+          "delete"
+        ],
+        "title": "OnHoldTimeoutAction"
+      },
       "OwnerCreateRequest": {
         "properties": {
           "key": {
@@ -26224,6 +27637,88 @@
           "username"
         ],
         "title": "OwnerUpgradeRequest"
+      },
+      "PasskeyAuthenticationRequest": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          },
+          "credential": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Credential"
+          }
+        },
+        "type": "object",
+        "required": [
+          "credential"
+        ],
+        "title": "PasskeyAuthenticationRequest"
+      },
+      "PasskeyInfo": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "PasskeyInfo"
+      },
+      "PasskeyOptionsRequest": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "type": "object",
+        "title": "PasskeyOptionsRequest"
+      },
+      "PasskeyRegistrationRequest": {
+        "properties": {
+          "credential": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Credential"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Name",
+            "default": "This device"
+          }
+        },
+        "type": "object",
+        "required": [
+          "credential"
+        ],
+        "title": "PasskeyRegistrationRequest"
       },
       "Period": {
         "type": "string",
@@ -26314,6 +27809,9 @@
           },
           "hysteria": {
             "$ref": "#/components/schemas/HysteriaSettings"
+          },
+          "masque": {
+            "$ref": "#/components/schemas/MasqueSettings"
           }
         },
         "type": "object",
@@ -26737,6 +28235,24 @@
           "count"
         ],
         "title": "RemoveUsersResponse"
+      },
+      "ReorderRequest": {
+        "properties": {
+          "ordered_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 2,
+            "title": "Ordered Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ordered_ids"
+        ],
+        "title": "ReorderRequest"
       },
       "RoleAccess": {
         "properties": {
@@ -27254,6 +28770,16 @@
                 "type": "null"
               }
             ]
+          },
+          "cleanup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CleanupSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -27475,6 +29001,10 @@
             "type": "object",
             "title": "Response Headers"
           },
+          "header_placement": {
+            "$ref": "#/components/schemas/HeaderPlacement",
+            "default": "header"
+          },
           "rules": {
             "items": {
               "$ref": "#/components/schemas/SubRule"
@@ -27513,6 +29043,11 @@
             },
             "type": "array",
             "title": "Custom Variables"
+          },
+          "clients_limit": {
+            "type": "integer",
+            "title": "Clients Limit",
+            "default": 10
           }
         },
         "type": "object",
@@ -27541,9 +29076,6 @@
       },
       "SubscriptionUserResponse": {
         "properties": {
-          "proxy_settings": {
-            "$ref": "#/components/schemas/ProxyTable"
-          },
           "expire": {
             "anyOf": [
               {
@@ -28196,6 +29728,26 @@
                 "type": "null"
               }
             ]
+          },
+          "masque_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MasqueHostSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "xdrive_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/XDriveHostSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -28222,11 +29774,38 @@
         "type": "object",
         "title": "Unauthorized"
       },
+      "UsageSettings": {
+        "properties": {
+          "record_node_usage": {
+            "type": "boolean",
+            "title": "Record Node Usage",
+            "default": true
+          },
+          "record_node_stats": {
+            "type": "boolean",
+            "title": "Record Node Stats",
+            "default": false
+          },
+          "reset_usage_clean_chart_data": {
+            "type": "boolean",
+            "title": "Reset Usage Clean Chart Data",
+            "default": false
+          },
+          "record_outbound_usage": {
+            "type": "boolean",
+            "title": "Record Outbound Usage",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "UsageSettings"
+      },
       "UsageTable": {
         "type": "string",
         "enum": [
           "node_user_usages",
-          "node_usages"
+          "node_usages",
+          "node_outbound_usages"
         ],
         "title": "UsageTable"
       },
@@ -28583,6 +30162,223 @@
         ],
         "title": "UserIPListAll",
         "description": "User IP lists for all nodes"
+      },
+      "UserListItem": {
+        "properties": {
+          "proxy_settings": {
+            "$ref": "#/components/schemas/ProxyTable"
+          },
+          "expire": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expire"
+          },
+          "data_limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Limit",
+            "description": "data_limit can be 0 or greater"
+          },
+          "data_limit_reset_strategy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataLimitResetStrategy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "on_hold_expire_duration": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Hold Expire Duration",
+            "description": "on_hold_expire_duration can be 0 or greater in seconds"
+          },
+          "on_hold_timeout": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Hold Timeout"
+          },
+          "group_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Ids"
+          },
+          "auto_delete_in_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auto Delete In Days"
+          },
+          "hwid_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hwid Limit"
+          },
+          "next_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextPlanModel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UserStatus"
+          },
+          "used_traffic": {
+            "type": "integer",
+            "title": "Used Traffic"
+          },
+          "lifetime_used_traffic": {
+            "type": "integer",
+            "title": "Lifetime Used Traffic",
+            "default": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "edit_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edit At"
+          },
+          "online_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Online At"
+          },
+          "subscription_url": {
+            "type": "string",
+            "title": "Subscription Url",
+            "default": ""
+          },
+          "admin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdminBase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hwid_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hwid Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "status",
+          "used_traffic",
+          "created_at"
+        ],
+        "title": "UserListItem"
       },
       "UserModify": {
         "properties": {
@@ -29978,7 +31774,7 @@
         "properties": {
           "users": {
             "items": {
-              "$ref": "#/components/schemas/UserResponse"
+              "$ref": "#/components/schemas/UserListItem"
             },
             "type": "array",
             "title": "Users"
@@ -30376,6 +32172,22 @@
           "node"
         ],
         "title": "WorkersHealth"
+      },
+      "XDriveHostSettings": {
+        "properties": {
+          "xmux": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/XMuxSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "XDriveHostSettings"
       },
       "XHttpModes": {
         "type": "string",

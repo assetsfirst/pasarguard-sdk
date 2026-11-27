@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **tag** | **string** |  | [default to undefined]
 **protocol** | **string** |  | [default to undefined]
 **network** | **string** |  | [optional] [default to undefined]
+**security** | **string** |  | [optional] [default to undefined]
+**fingerprint** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +20,8 @@ const instance: InboundSummary = {
     tag,
     protocol,
     network,
+    security,
+    fingerprint,
 };
 ```
 

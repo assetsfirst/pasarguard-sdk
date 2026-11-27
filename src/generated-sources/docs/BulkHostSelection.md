@@ -6,7 +6,7 @@ Model for bulk host selection by IDs
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ids** | **Set&lt;number&gt;** |  | [optional] [default to undefined]
+**ids** | **Set&lt;number&gt;** |  | [default to undefined]
 
 ## Example
 

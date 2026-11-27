@@ -17,6 +17,7 @@ All URIs are relative to *http://localhost*
 |[**getNodeStatsPeriodic**](#getnodestatsperiodic) | **GET** /api/node/{node_id}/stats | Get Node Stats Periodic|
 |[**getNodes**](#getnodes) | **GET** /api/nodes | Get Nodes|
 |[**getNodesSimple**](#getnodessimple) | **GET** /api/nodes/simple | Get lightweight node list|
+|[**getOutboundUsage**](#getoutboundusage) | **GET** /api/node/usage/outbounds | Get Outbound Usage|
 |[**getUsage**](#getusage) | **GET** /api/node/usage | Get Usage|
 |[**getUserCountMetric**](#getusercountmetric) | **GET** /api/node/user_counts/{metric} | Get User Count Metric|
 |[**modifyNode**](#modifynode) | **PUT** /api/node/{node_id} | Modify Node|
@@ -27,6 +28,7 @@ All URIs are relative to *http://localhost*
 |[**reconnectAllNode**](#reconnectallnode) | **POST** /api/nodes/reconnect | Reconnect All Node|
 |[**reconnectNode**](#reconnectnode) | **POST** /api/node/{node_id}/reconnect | Reconnect Node|
 |[**removeNode**](#removenode) | **DELETE** /api/node/{node_id} | Remove Node|
+|[**reorderNodes**](#reordernodes) | **PUT** /api/nodes/order | Reorder Nodes|
 |[**resetNodeUsage**](#resetnodeusage) | **POST** /api/node/{node_id}/reset | Reset Node Usage|
 |[**syncNode**](#syncnode) | **PUT** /api/node/{node_id}/sync | Sync Node|
 |[**updateCore**](#updatecore) | **POST** /api/node/{node_id}/core_update | Update Core|
@@ -798,6 +800,69 @@ const { status, data } = await apiInstance.getNodesSimple(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getOutboundUsage**
+> NodeOutboundUsageStatsList getOutboundUsage()
+
+Retrieve usage per outbound tag, over all nodes or one, within a date range.
+
+### Example
+
+```typescript
+import {
+    NodeApi,
+    Configuration
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new NodeApi(configuration);
+
+let period: Period; // (optional) (default to undefined)
+let nodeId: number; // (optional) (default to undefined)
+let start: string; // (optional) (default to undefined)
+let end: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.getOutboundUsage(
+    period,
+    nodeId,
+    start,
+    end
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **period** | **Period** |  | (optional) defaults to undefined|
+| **nodeId** | [**number**] |  | (optional) defaults to undefined|
+| **start** | [**string**] |  | (optional) defaults to undefined|
+| **end** | [**string**] |  | (optional) defaults to undefined|
+
+
+### Return type
+
+**NodeOutboundUsageStatsList**
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Successful Response |  -  |
+|**401** | Unauthorized Error |  * WWW-Authenticate - Authentication type <br>  |
+|**403** | Forbidden Error |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getUsage**
 > NodeUsageStatsList getUsage()
 
@@ -1354,6 +1419,61 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
+|**401** | Unauthorized Error |  * WWW-Authenticate - Authentication type <br>  |
+|**403** | Forbidden Error |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reorderNodes**
+> reorderNodes(reorderRequest)
+
+Persist the display order of nodes.
+
+### Example
+
+```typescript
+import {
+    NodeApi,
+    Configuration,
+    ReorderRequest
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new NodeApi(configuration);
+
+let reorderRequest: ReorderRequest; //
+
+const { status, data } = await apiInstance.reorderNodes(
+    reorderRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **reorderRequest** | **ReorderRequest**|  | |
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

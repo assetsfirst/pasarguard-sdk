@@ -10,6 +10,7 @@ apis/default-api.ts
 apis/groups-api.ts
 apis/host-api.ts
 apis/node-api.ts
+apis/passkeys-api.ts
 apis/settings-api.ts
 apis/setup-api.ts
 apis/subscription-api.ts
@@ -79,6 +80,7 @@ docs/BulkUsersSelection.md
 docs/BulkUsersSetOwner.md
 docs/CRUDPermissions.md
 docs/ClashMuxSettings.md
+docs/CleanupSettings.md
 docs/ClientECHSettings.md
 docs/ClientTemplateApi.md
 docs/ClientTemplateCreate.md
@@ -104,6 +106,7 @@ docs/CustomVariable.md
 docs/DataLimitResetStrategy.md
 docs/DefaultApi.md
 docs/Delay.md
+docs/Delay1.md
 docs/Delete.md
 docs/DownloadLink.md
 docs/ECHQueryStrategy.md
@@ -115,7 +118,7 @@ docs/FinalMaskDomainSettings.md
 docs/FinalMaskFragmentSettings.md
 docs/FinalMaskFragmentSettingsLengthsInner.md
 docs/FinalMaskMkcpLegacySettings.md
-docs/FinalMaskNoiseItem.md
+docs/FinalMaskNoiseMaskItem.md
 docs/FinalMaskNoiseSettings.md
 docs/FinalMaskPasswordSettings.md
 docs/FinalMaskQuicCongestion.md
@@ -123,13 +126,18 @@ docs/FinalMaskQuicParams.md
 docs/FinalMaskRealmSettings.md
 docs/FinalMaskSalamanderSettings.md
 docs/FinalMaskSudokuSettings.md
+docs/FinalMaskTcpHeaderCustomItem.md
 docs/FinalMaskTcpHeaderCustomSettings.md
 docs/FinalMaskTcpLayer.md
 docs/FinalMaskTcpType.md
+docs/FinalMaskUdpHeaderCustomItem.md
 docs/FinalMaskUdpHeaderCustomSettings.md
 docs/FinalMaskUdpHop.md
+docs/FinalMaskUdpHopSettings.md
 docs/FinalMaskUdpLayer.md
 docs/FinalMaskUdpType.md
+docs/FinalMaskXdnsDomain.md
+docs/FinalMaskXdnsResolver.md
 docs/FinalMaskXdnsSettings.md
 docs/FinalMaskXicmpSettings.md
 docs/FinalMaskXmcProfile.md
@@ -152,6 +160,7 @@ docs/HTTPResponse.md
 docs/HTTPValidationError.md
 docs/HWIDMode.md
 docs/HWIDSettings.md
+docs/HeaderPlacement.md
 docs/HostApi.md
 docs/HostNotificationEnable.md
 docs/HostsPermissions.md
@@ -162,6 +171,8 @@ docs/Interval.md
 docs/KCPSettings.md
 docs/Language.md
 docs/Logs.md
+docs/MasqueHostSettings.md
+docs/MasqueSettings.md
 docs/Maxsplit.md
 docs/ModifyUserByTemplate.md
 docs/MultiplexProtocol.md
@@ -173,9 +184,11 @@ docs/NodeConnectionType.md
 docs/NodeCoreUpdate.md
 docs/NodeCreate.md
 docs/NodeGeoFilesUpdate.md
+docs/NodeHealthSettings.md
 docs/NodeModify.md
 docs/NodeNotificationEnable.md
 docs/NodeOutboundLatency.md
+docs/NodeOutboundUsageStatsList.md
 docs/NodeOutboundsLatencyResponse.md
 docs/NodeRealtimeStats.md
 docs/NodeResponse.md
@@ -196,10 +209,17 @@ docs/NotificationChannels.md
 docs/NotificationEnable.md
 docs/NotificationSettings.md
 docs/OnHoldTimeout.md
+docs/OnHoldTimeoutAction.md
 docs/OwnerCreateRequest.md
 docs/OwnerResetRequest.md
 docs/OwnerUpgradeRequest.md
 docs/Packet.md
+docs/PasskeyAuthenticationRequest.md
+docs/PasskeyInfo.md
+docs/PasskeyOptionsRequest.md
+docs/PasskeyRegistrationRequest.md
+docs/Passkeys.md
+docs/PasskeysApi.md
 docs/Period.md
 docs/PermissionScope.md
 docs/Platform.md
@@ -224,6 +244,7 @@ docs/RemoveHostsResponse.md
 docs/RemoveNodesResponse.md
 docs/RemoveUserTemplatesResponse.md
 docs/RemoveUsersResponse.md
+docs/ReorderRequest.md
 docs/Reset.md
 docs/ResetUsage.md
 docs/RevokeSub.md
@@ -266,6 +287,7 @@ docs/TrojanSettings.md
 docs/Unauthorized.md
 docs/Update.md
 docs/UpdateCore.md
+docs/UsageSettings.md
 docs/UsageTable.md
 docs/UserApi.md
 docs/UserCountMetric.md
@@ -277,6 +299,7 @@ docs/UserHWIDListResponse.md
 docs/UserHWIDResponse.md
 docs/UserIPList.md
 docs/UserIPListAll.md
+docs/UserListItem.md
 docs/UserModify.md
 docs/UserNotificationEnable.md
 docs/UserResponse.md
@@ -312,6 +335,7 @@ docs/WireGuardSettings.md
 docs/WireGuardSubnetUsage.md
 docs/WorkerHealth.md
 docs/WorkersHealth.md
+docs/XDriveHostSettings.md
 docs/XHttpModes.md
 docs/XHttpSettings.md
 docs/XMuxSettings.md
@@ -378,6 +402,7 @@ models/bulk-users-proxy.ts
 models/bulk-users-selection.ts
 models/bulk-users-set-owner.ts
 models/clash-mux-settings.ts
+models/cleanup-settings.ts
 models/client-echsettings.ts
 models/client-template-create.ts
 models/client-template-modify.ts
@@ -401,6 +426,7 @@ models/crudpermissions.ts
 models/custom-variable.ts
 models/data-limit-reset-strategy.ts
 models/delay.ts
+models/delay1.ts
 models/delete.ts
 models/download-link.ts
 models/echquery-strategy.ts
@@ -411,7 +437,7 @@ models/final-mask-domain-settings.ts
 models/final-mask-fragment-settings-lengths-inner.ts
 models/final-mask-fragment-settings.ts
 models/final-mask-mkcp-legacy-settings.ts
-models/final-mask-noise-item.ts
+models/final-mask-noise-mask-item.ts
 models/final-mask-noise-settings.ts
 models/final-mask-password-settings.ts
 models/final-mask-quic-congestion.ts
@@ -419,13 +445,18 @@ models/final-mask-quic-params.ts
 models/final-mask-realm-settings.ts
 models/final-mask-salamander-settings.ts
 models/final-mask-sudoku-settings.ts
+models/final-mask-tcp-header-custom-item.ts
 models/final-mask-tcp-header-custom-settings.ts
 models/final-mask-tcp-layer.ts
 models/final-mask-tcp-type.ts
+models/final-mask-udp-header-custom-item.ts
 models/final-mask-udp-header-custom-settings.ts
+models/final-mask-udp-hop-settings.ts
 models/final-mask-udp-hop.ts
 models/final-mask-udp-layer.ts
 models/final-mask-udp-type.ts
+models/final-mask-xdns-domain.ts
+models/final-mask-xdns-resolver.ts
 models/final-mask-xdns-settings.ts
 models/final-mask-xicmp-settings.ts
 models/final-mask-xmc-profile.ts
@@ -442,6 +473,7 @@ models/group-simple.ts
 models/groups-response.ts
 models/groups-simple-response.ts
 models/grpcsettings.ts
+models/header-placement.ts
 models/host-notification-enable.ts
 models/hosts-permissions.ts
 models/httpexception.ts
@@ -458,6 +490,8 @@ models/interval.ts
 models/kcpsettings.ts
 models/language.ts
 models/logs.ts
+models/masque-host-settings.ts
+models/masque-settings.ts
 models/maxsplit.ts
 models/modify-user-by-template.ts
 models/multiplex-protocol.ts
@@ -468,9 +502,11 @@ models/node-connection-type.ts
 models/node-core-update.ts
 models/node-create.ts
 models/node-geo-files-update.ts
+models/node-health-settings.ts
 models/node-modify.ts
 models/node-notification-enable.ts
 models/node-outbound-latency.ts
+models/node-outbound-usage-stats-list.ts
 models/node-outbounds-latency-response.ts
 models/node-realtime-stats.ts
 models/node-response.ts
@@ -490,11 +526,17 @@ models/notification-channel.ts
 models/notification-channels.ts
 models/notification-enable.ts
 models/notification-settings.ts
+models/on-hold-timeout-action.ts
 models/on-hold-timeout.ts
 models/owner-create-request.ts
 models/owner-reset-request.ts
 models/owner-upgrade-request.ts
 models/packet.ts
+models/passkey-authentication-request.ts
+models/passkey-info.ts
+models/passkey-options-request.ts
+models/passkey-registration-request.ts
+models/passkeys.ts
 models/period.ts
 models/permission-scope.ts
 models/platform.ts
@@ -519,6 +561,7 @@ models/remove-hosts-response.ts
 models/remove-nodes-response.ts
 models/remove-user-templates-response.ts
 models/remove-users-response.ts
+models/reorder-request.ts
 models/reset-usage.ts
 models/reset.ts
 models/revoke-sub.ts
@@ -557,6 +600,7 @@ models/trojan-settings.ts
 models/unauthorized.ts
 models/update-core.ts
 models/update.ts
+models/usage-settings.ts
 models/usage-table.ts
 models/user-count-metric-stat.ts
 models/user-count-metric-stats-list.ts
@@ -566,6 +610,7 @@ models/user-hwidlist-response.ts
 models/user-hwidresponse.ts
 models/user-iplist-all.ts
 models/user-iplist.ts
+models/user-list-item.ts
 models/user-modify.ts
 models/user-notification-enable.ts
 models/user-response.ts
@@ -600,6 +645,7 @@ models/wire-guard-settings.ts
 models/wire-guard-subnet-usage.ts
 models/worker-health.ts
 models/workers-health.ts
+models/xdrive-host-settings.ts
 models/xhttp-modes.ts
 models/xhttp-settings.ts
 models/xmux-settings.ts

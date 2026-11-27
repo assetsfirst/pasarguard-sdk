@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **exclude_inbound_tags** | **Set&lt;string&gt;** |  | [default to undefined]
 **fallbacks_inbound_tags** | **Set&lt;string&gt;** |  | [default to undefined]
 **id** | **number** |  | [default to undefined]
+**sort_order** | **number** |  | [optional] [default to 0]
 **created_at** | **string** |  | [default to undefined]
 
 ## Example
@@ -25,6 +26,7 @@ const instance: CoreResponse = {
     exclude_inbound_tags,
     fallbacks_inbound_tags,
     id,
+    sort_order,
     created_at,
 };
 ```

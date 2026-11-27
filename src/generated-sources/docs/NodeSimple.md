@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **id** | **number** |  | [default to undefined]
 **name** | **string** |  | [default to undefined]
 **status** | [**NodeStatus**](NodeStatus.md) |  | [default to undefined]
+**core_config_id** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -19,6 +20,7 @@ const instance: NodeSimple = {
     id,
     name,
     status,
+    core_config_id,
 };
 ```
 

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**client** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
-**server** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
+**client** | [**Array&lt;FinalMaskUdpHeaderCustomItem&gt;**](FinalMaskUdpHeaderCustomItem.md) |  | [optional] [default to undefined]
+**server** | [**Array&lt;FinalMaskUdpHeaderCustomItem&gt;**](FinalMaskUdpHeaderCustomItem.md) |  | [optional] [default to undefined]
 **password** | **string** |  | [optional] [default to undefined]
 **ascii** | **string** |  | [optional] [default to undefined]
 **customTable** | **string** |  | [optional] [default to undefined]
@@ -14,18 +14,21 @@ Name | Type | Description | Notes
 **paddingMin** | **number** |  | [optional] [default to undefined]
 **paddingMax** | **number** |  | [optional] [default to undefined]
 **domain** | **string** |  | [optional] [default to undefined]
-**domains** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**resolvers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**domains** | [**Array&lt;FinalMaskXdnsDomain&gt;**](FinalMaskXdnsDomain.md) |  | [optional] [default to undefined]
+**resolvers** | [**Array&lt;FinalMaskXdnsResolver&gt;**](FinalMaskXdnsResolver.md) |  | [optional] [default to undefined]
+**extraPoll** | **number** |  | [optional] [default to undefined]
 **dgram** | **boolean** |  | [optional] [default to undefined]
 **ips** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**listenIp** | **string** |  | [optional] [default to undefined]
-**id** | **number** |  | [optional] [default to undefined]
 **reset** | [**Reset**](Reset.md) |  | [optional] [default to undefined]
-**noise** | [**Array&lt;FinalMaskNoiseItem&gt;**](FinalMaskNoiseItem.md) |  | [optional] [default to undefined]
+**noise** | [**Array&lt;FinalMaskNoiseMaskItem&gt;**](FinalMaskNoiseMaskItem.md) |  | [optional] [default to undefined]
 **packetSize** | [****](.md) |  | [optional] [default to undefined]
 **url** | **string** |  | [optional] [default to undefined]
 **stunServers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **tlsConfig** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**mode** | **string** |  | [default to undefined]
+**interval** | **string** |  | [optional] [default to undefined]
+**remoteIPs** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**remotePorts** | **string** |  | [optional] [default to undefined]
 **header** | **string** |  | [optional] [default to undefined]
 **value** | **string** |  | [optional] [default to undefined]
 
@@ -46,16 +49,19 @@ const instance: Settings1 = {
     domain,
     domains,
     resolvers,
+    extraPoll,
     dgram,
     ips,
-    listenIp,
-    id,
     reset,
     noise,
     packetSize,
     url,
     stunServers,
     tlsConfig,
+    mode,
+    interval,
+    remoteIPs,
+    remotePorts,
     header,
     value,
 };

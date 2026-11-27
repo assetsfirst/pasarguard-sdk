@@ -11,6 +11,7 @@ All URIs are relative to *http://localhost*
 |[**getCoreConfig**](#getcoreconfig) | **GET** /api/core/{core_id} | Get Core Config|
 |[**getCoresSimple**](#getcoressimple) | **GET** /api/cores/simple | Get lightweight core list|
 |[**modifyCoreConfig**](#modifycoreconfig) | **PUT** /api/core/{core_id} | Modify Core Config|
+|[**reorderCoreConfigs**](#reordercoreconfigs) | **PUT** /api/cores/order | Reorder Core Configs|
 |[**restartCore**](#restartcore) | **POST** /api/core/{core_id}/restart | Restart Core|
 |[**scanRealityTarget**](#scanrealitytarget) | **POST** /api/core/reality-scan | Scan Reality Target|
 
@@ -421,6 +422,61 @@ const { status, data } = await apiInstance.modifyCoreConfig(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Successful Response |  -  |
+|**401** | Unauthorized Error |  * WWW-Authenticate - Authentication type <br>  |
+|**403** | Forbidden Error |  -  |
+|**422** | Validation Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reorderCoreConfigs**
+> reorderCoreConfigs(reorderRequest)
+
+Persist the display order of core configurations.
+
+### Example
+
+```typescript
+import {
+    CoreApi,
+    Configuration,
+    ReorderRequest
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new CoreApi(configuration);
+
+let reorderRequest: ReorderRequest; //
+
+const { status, data } = await apiInstance.reorderCoreConfigs(
+    reorderRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **reorderRequest** | **ReorderRequest**|  | |
+
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**204** | Successful Response |  -  |
 |**401** | Unauthorized Error |  * WWW-Authenticate - Authentication type <br>  |
 |**403** | Forbidden Error |  -  |
 |**422** | Validation Error |  -  |

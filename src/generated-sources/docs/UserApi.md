@@ -953,7 +953,7 @@ const { status, data } = await apiInstance.createUserFromTemplate(
 # **deleteExpiredUsers**
 > RemoveUsersResponse deleteExpiredUsers()
 
-Delete cleanup-target users in the specified scope.  - **target**: `expired` | `limited` | `on_hold` | `disabled` - **expired_after** / **expired_before** UTC datetime (optional) - For `expired`: filters by expiration date. - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status). - **dry_run**: if true, returns users that would be deleted without deleting them.
+Delete cleanup-target users in the specified scope.  - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive` - **expired_after** / **expired_before** UTC datetime (optional) - For `expired`: filters by expiration date. - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status). - For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required. - **dry_run**: if true, returns users that would be deleted without deleting them.
 
 ### Example
 
@@ -967,7 +967,7 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let adminUsername: string; // (optional) (default to undefined)
-let target: 'expired' | 'limited' | 'on_hold' | 'disabled'; // (optional) (default to 'expired')
+let target: 'expired' | 'limited' | 'on_hold' | 'disabled' | 'inactive'; // (optional) (default to 'expired')
 let expiredAfter: string; // (optional) (default to undefined)
 let expiredBefore: string; // (optional) (default to undefined)
 let dryRun: boolean; // (optional) (default to false)
@@ -986,7 +986,7 @@ const { status, data } = await apiInstance.deleteExpiredUsers(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **adminUsername** | [**string**] |  | (optional) defaults to undefined|
-| **target** | [**&#39;expired&#39; | &#39;limited&#39; | &#39;on_hold&#39; | &#39;disabled&#39;**]**Array<&#39;expired&#39; &#124; &#39;limited&#39; &#124; &#39;on_hold&#39; &#124; &#39;disabled&#39;>** |  | (optional) defaults to 'expired'|
+| **target** | [**&#39;expired&#39; | &#39;limited&#39; | &#39;on_hold&#39; | &#39;disabled&#39; | &#39;inactive&#39;**]**Array<&#39;expired&#39; &#124; &#39;limited&#39; &#124; &#39;on_hold&#39; &#124; &#39;disabled&#39; &#124; &#39;inactive&#39;>** |  | (optional) defaults to 'expired'|
 | **expiredAfter** | [**string**] |  | (optional) defaults to undefined|
 | **expiredBefore** | [**string**] |  | (optional) defaults to undefined|
 | **dryRun** | [**boolean**] |  | (optional) defaults to false|
@@ -1018,7 +1018,7 @@ const { status, data } = await apiInstance.deleteExpiredUsers(
 # **getExpiredUsers**
 > Array<string | null> getExpiredUsers()
 
-Get cleanup-target users in the specified scope.  - **target**: `expired` | `limited` | `on_hold` | `disabled` - **expired_after** / **expired_before** UTC datetime (optional) - For `expired`: filters by expiration date. - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status).
+Get cleanup-target users in the specified scope.  - **target**: `expired` | `limited` | `on_hold` | `disabled` | `inactive` - **expired_after** / **expired_before** UTC datetime (optional) - For `expired`: filters by expiration date. - For `limited` / `on_hold` / `disabled`: filters by last_status_change (when they entered that status). - For `inactive`: filters by last activity (online_at, or created_at if never online); expired_before is required.
 
 ### Example
 
@@ -1032,7 +1032,7 @@ const configuration = new Configuration();
 const apiInstance = new UserApi(configuration);
 
 let adminUsername: string; // (optional) (default to undefined)
-let target: 'expired' | 'limited' | 'on_hold' | 'disabled'; // (optional) (default to 'expired')
+let target: 'expired' | 'limited' | 'on_hold' | 'disabled' | 'inactive'; // (optional) (default to 'expired')
 let expiredAfter: string; // (optional) (default to undefined)
 let expiredBefore: string; // (optional) (default to undefined)
 let dryRun: boolean; // (optional) (default to false)
@@ -1051,7 +1051,7 @@ const { status, data } = await apiInstance.getExpiredUsers(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **adminUsername** | [**string**] |  | (optional) defaults to undefined|
-| **target** | [**&#39;expired&#39; | &#39;limited&#39; | &#39;on_hold&#39; | &#39;disabled&#39;**]**Array<&#39;expired&#39; &#124; &#39;limited&#39; &#124; &#39;on_hold&#39; &#124; &#39;disabled&#39;>** |  | (optional) defaults to 'expired'|
+| **target** | [**&#39;expired&#39; | &#39;limited&#39; | &#39;on_hold&#39; | &#39;disabled&#39; | &#39;inactive&#39;**]**Array<&#39;expired&#39; &#124; &#39;limited&#39; &#124; &#39;on_hold&#39; &#124; &#39;disabled&#39; &#124; &#39;inactive&#39;>** |  | (optional) defaults to 'expired'|
 | **expiredAfter** | [**string**] |  | (optional) defaults to undefined|
 | **expiredBefore** | [**string**] |  | (optional) defaults to undefined|
 | **dryRun** | [**boolean**] |  | (optional) defaults to false|
@@ -2052,6 +2052,8 @@ let groupByNode: boolean; // (optional) (default to false)
 let start: string; // (optional) (default to undefined)
 let end: string; // (optional) (default to undefined)
 let admin: Array<string>; // (optional) (default to undefined)
+let coreId: number; // (optional) (default to undefined)
+let groupByAdmin: boolean; // (optional) (default to false)
 
 const { status, data } = await apiInstance.getUsersUsage(
     period,
@@ -2059,7 +2061,9 @@ const { status, data } = await apiInstance.getUsersUsage(
     groupByNode,
     start,
     end,
-    admin
+    admin,
+    coreId,
+    groupByAdmin
 );
 ```
 
@@ -2073,6 +2077,8 @@ const { status, data } = await apiInstance.getUsersUsage(
 | **start** | [**string**] |  | (optional) defaults to undefined|
 | **end** | [**string**] |  | (optional) defaults to undefined|
 | **admin** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
+| **coreId** | [**number**] |  | (optional) defaults to undefined|
+| **groupByAdmin** | [**boolean**] |  | (optional) defaults to false|
 
 
 ### Return type

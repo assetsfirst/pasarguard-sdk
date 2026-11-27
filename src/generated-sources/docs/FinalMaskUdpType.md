@@ -19,6 +19,8 @@
 
 * `Realm` (value: `'realm'`)
 
+* `Udphop` (value: `'udphop'`)
+
 * `HeaderDns` (value: `'header-dns'`)
 
 * `HeaderDtls` (value: `'header-dtls'`)

@@ -67,6 +67,7 @@ const { status, data } = await apiInstance.bulkDeleteHosts(
 |**403** | Forbidden Error |  -  |
 |**400** | BadRequest Error |  -  |
 |**404** | NotFound Error |  -  |
+|**409** | Conflict Error |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -518,6 +519,7 @@ void (empty response body)
 |**401** | Unauthorized Error |  * WWW-Authenticate - Authentication type <br>  |
 |**403** | Forbidden Error |  -  |
 |**404** | NotFound Error |  -  |
+|**409** | Conflict Error |  -  |
 |**422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

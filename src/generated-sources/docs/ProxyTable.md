@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **shadowsocks** | [**ShadowsocksSettings**](ShadowsocksSettings.md) |  | [optional] [default to undefined]
 **wireguard** | [**WireGuardSettings**](WireGuardSettings.md) |  | [optional] [default to undefined]
 **hysteria** | [**HysteriaSettings**](HysteriaSettings.md) |  | [optional] [default to undefined]
+**masque** | [**MasqueSettings**](MasqueSettings.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: ProxyTable = {
     shadowsocks,
     wireguard,
     hysteria,
+    masque,
 };
 ```
 

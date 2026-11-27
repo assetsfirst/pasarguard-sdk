@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **announce** | **string** |  | [optional] [default to '']
 **announce_url** | **string** |  | [optional] [default to '']
 **response_headers** | **{ [key: string]: any; }** |  | [optional] [default to undefined]
+**header_placement** | [**HeaderPlacement**](HeaderPlacement.md) |  | [optional] [default to undefined]
 **rules** | [**Array&lt;SubRule&gt;**](SubRule.md) |  | [default to undefined]
 **manual_sub_request** | [**SubFormatEnable**](SubFormatEnable.md) |  | [optional] [default to undefined]
 **applications** | [**Array&lt;Application&gt;**](Application.md) |  | [optional] [default to undefined]
@@ -19,6 +20,7 @@ Name | Type | Description | Notes
 **disable_sub_template** | **boolean** |  | [optional] [default to false]
 **randomize_order** | **boolean** |  | [optional] [default to false]
 **custom_variables** | [**Array&lt;CustomVariable&gt;**](CustomVariable.md) |  | [optional] [default to undefined]
+**clients_limit** | **number** |  | [optional] [default to 10]
 
 ## Example
 
@@ -33,6 +35,7 @@ const instance: Subscription = {
     announce,
     announce_url,
     response_headers,
+    header_placement,
     rules,
     manual_sub_request,
     applications,
@@ -40,6 +43,7 @@ const instance: Subscription = {
     disable_sub_template,
     randomize_order,
     custom_variables,
+    clients_limit,
 };
 ```
 

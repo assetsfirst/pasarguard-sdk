@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**clients** | **Array&lt;Array&lt;FinalMaskNoiseItem&gt;&gt;** |  | [optional] [default to undefined]
-**servers** | **Array&lt;Array&lt;FinalMaskNoiseItem&gt;&gt;** |  | [optional] [default to undefined]
-**errors** | **Array&lt;Array&lt;FinalMaskNoiseItem&gt;&gt;** |  | [optional] [default to undefined]
+**clients** | **Array&lt;Array&lt;FinalMaskTcpHeaderCustomItem&gt;&gt;** |  | [optional] [default to undefined]
+**servers** | **Array&lt;Array&lt;FinalMaskTcpHeaderCustomItem&gt;&gt;** |  | [optional] [default to undefined]
+**errors** | **Array&lt;Array&lt;FinalMaskTcpHeaderCustomItem&gt;&gt;** |  | [optional] [default to undefined]
 
 ## Example
 

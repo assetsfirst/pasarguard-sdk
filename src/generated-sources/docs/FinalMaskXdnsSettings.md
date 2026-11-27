@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**domains** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**resolvers** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**domain** | **string** |  | [optional] [default to undefined]
+**domains** | [**Array&lt;FinalMaskXdnsDomain&gt;**](FinalMaskXdnsDomain.md) |  | [optional] [default to undefined]
+**resolvers** | [**Array&lt;FinalMaskXdnsResolver&gt;**](FinalMaskXdnsResolver.md) |  | [optional] [default to undefined]
+**extraPoll** | **number** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -17,7 +17,7 @@ import { FinalMaskXdnsSettings } from './api';
 const instance: FinalMaskXdnsSettings = {
     domains,
     resolvers,
-    domain,
+    extraPoll,
 };
 ```
 

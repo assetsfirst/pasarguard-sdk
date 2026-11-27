@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **subscription** | [**Subscription**](Subscription.md) |  | [optional] [default to undefined]
 **hwid** | [**HWIDSettings**](HWIDSettings.md) |  | [optional] [default to undefined]
 **general** | [**General**](General.md) |  | [optional] [default to undefined]
+**cleanup** | [**CleanupSettings**](CleanupSettings.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: SettingsSchema = {
     subscription,
     hwid,
     general,
+    cleanup,
 };
 ```
 

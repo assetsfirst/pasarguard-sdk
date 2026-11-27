@@ -5,7 +5,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**proxy_settings** | [**ProxyTable**](ProxyTable.md) |  | [optional] [default to undefined]
 **expire** | [**Expire**](Expire.md) |  | [optional] [default to undefined]
 **data_limit** | **number** | data_limit can be 0 or greater | [optional] [default to undefined]
 **data_limit_reset_strategy** | [**DataLimitResetStrategy**](DataLimitResetStrategy.md) |  | [optional] [default to undefined]
@@ -30,7 +29,6 @@ Name | Type | Description | Notes
 import { SubscriptionUserResponse } from './api';
 
 const instance: SubscriptionUserResponse = {
-    proxy_settings,
     expire,
     data_limit,
     data_limit_reset_strategy,

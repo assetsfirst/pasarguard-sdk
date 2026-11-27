@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **internal_timeout** | **number** |  | [optional] [default to 15]
 **proxy_url** | **string** |  | [optional] [default to undefined]
 **id** | **number** |  | [default to undefined]
+**sort_order** | **number** |  | [optional] [default to 0]
 **xray_version** | **string** |  | [default to undefined]
 **node_version** | **string** |  | [default to undefined]
 **status** | [**NodeStatus**](NodeStatus.md) |  | [default to undefined]
@@ -55,6 +56,7 @@ const instance: NodeResponse = {
     internal_timeout,
     proxy_url,
     id,
+    sort_order,
     xray_version,
     node_version,
     status,
